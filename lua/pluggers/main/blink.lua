@@ -30,6 +30,7 @@ return {
     ---@type blink.cmp.Config
     opts = {
         keymap = {
+            -- the tab is super
             preset = 'super-tab',
             ['<C-n>'] = {
                 'show_and_insert_or_accept_single',
