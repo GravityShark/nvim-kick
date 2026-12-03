@@ -6,7 +6,7 @@ return {
             'L3MON4D3/LuaSnip',
             version = 'v2.*',
             dependencies = {
-                'mathjiajia/nvim-math-snippets',
+                'paperbenni/neovim-latex-suite',
                 'rafamadriz/friendly-snippets',
             },
             opts = {
@@ -15,8 +15,11 @@ return {
             },
             config = function(_, opts)
                 require('luasnip').setup(opts)
-                require('luasnip.loaders.from_lua').lazy_load({})
+                require('luasnip.loaders.from_lua').lazy_load()
                 require('luasnip.loaders.from_vscode').lazy_load()
+                require('neovim-latex-suite').setup({
+                    filetypes = { 'markdown' },
+                })
             end,
         },
     },
