@@ -56,11 +56,13 @@ return {
             },
             documentation = { window = { border = 'single' } },
             list = {
-                preselect = function(_)
-                    return not require('blink.cmp').snippet_active({
-                        direction = 1,
-                    })
-                end,
+                selection = {
+                    preselect = function(_)
+                        return not require('blink.cmp').snippet_active({
+                            direction = 1,
+                        })
+                    end,
+                },
             },
         },
 
