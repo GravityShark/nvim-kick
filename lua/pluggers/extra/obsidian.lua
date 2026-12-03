@@ -96,17 +96,17 @@ return {
                 },
                 {
                     '<leader>ols',
-                    'LivePreview start',
+                    '<CMD>LivePreview start<CR>',
                     desc = 'live-preview start',
                 },
                 {
                     '<leader>olc',
-                    'LivePreview close',
+                    '<CMD>LivePreview close<CR>',
                     desc = 'live-preview close',
                 },
                 {
                     '<leader>olf',
-                    'LivePreview pick',
+                    '<CMD>LivePreview pick<CR>',
                     desc = 'live-preview find',
                 },
             },
