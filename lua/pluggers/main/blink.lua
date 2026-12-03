@@ -2,11 +2,22 @@ return {
     'saghen/blink.cmp',
     event = { 'InsertEnter', 'CmdlineEnter', 'VeryLazy' },
     dependencies = {
-        'rafamadriz/friendly-snippets',
         {
             'L3MON4D3/LuaSnip',
             version = 'v2.*',
-            dependencies = { 'mathjiajia/nvim-math-snippets' },
+            dependencies = {
+                'mathjiajia/nvim-math-snippets',
+                'rafamadriz/friendly-snippets',
+            },
+            opts = {
+                update_events = 'TextChanged,TextChangedI',
+                enable_autosnippets = true,
+            },
+            config = function(_, opts)
+                require('luasnip').setup(opts)
+                require('luasnip.loaders.from_lua').lazy_load({})
+                require('luasnip.loaders.from_vscode').lazy_load()
+            end,
         },
     },
     -- use a release tag to download pre-built binaries
