@@ -77,6 +77,22 @@ return {
                     install_cleanup_hooks = true,
                 },
             },
+            config = function(_, opts)
+                require('render_latex').setup(opts)
+                vim.opt.concealcursor = 'nc'
+            end,
+        },
+        {
+            'iamcco/markdown-preview.nvim',
+            cmd = {
+                'MarkdownPreviewToggle',
+                'MarkdownPreview',
+                'MarkdownPreviewStop',
+            },
+            ft = { 'markdown' },
+            build = function()
+                vim.fn['mkdp#util#install']()
+            end,
         },
         { 'yousefhadder/markdown-plus.nvim', opts = {} },
         -- { 'HakonHarnes/img-clip.nvim', opts = {} },

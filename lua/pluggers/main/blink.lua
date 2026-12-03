@@ -1,7 +1,14 @@
 return {
     'saghen/blink.cmp',
     event = { 'InsertEnter', 'CmdlineEnter', 'VeryLazy' },
-    dependencies = 'rafamadriz/friendly-snippets',
+    dependencies = {
+        'rafamadriz/friendly-snippets',
+        {
+            'L3MON4D3/LuaSnip',
+            version = 'v2.*',
+            dependencies = { 'mathjiajia/nvim-math-snippets' },
+        },
+    },
 
     -- use a release tag to download pre-built binaries
     version = '1.*',
@@ -10,36 +17,37 @@ return {
     ---@type blink.cmp.Config
     opts = {
         keymap = {
-            preset = 'default',
+            preset = 'super-tab',
             ['<C-n>'] = {
                 'show_and_insert_or_accept_single',
                 'select_next',
                 'fallback',
             },
-            ['<C-j>'] = { 'snippet_forward', 'fallback' },
-            ['<C-k>'] = { 'snippet_backward', 'fallback' },
+            ['<CR>'] = { 'accept', 'fallback' },
+            ['<C-y>'] = { 'select_and_accept', 'fallback' },
         },
-        -- Default preset:
-        -- ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
-        -- ['<C-e>'] = { 'hide' },
-        -- ['<C-y>'] = { 'select_and_accept' },
-        -- ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
-        -- ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
-
         appearance = { nerd_font_variant = 'mono' },
 
+        snippets = { preset = 'luasnip' },
         sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
 
         -- experimental auto-brackets support
         completion = {
             trigger = {
                 show_in_snippet = true,
-                show_on_backspace_in_keyword = false,
-                show_on_keyword = false,
+                show_on_backspace_in_keyword = true,
+                show_on_keyword = true,
                 show_on_trigger_character = true,
                 show_on_accept_on_trigger_character = true,
             },
             documentation = { window = { border = 'single' } },
+            list = {
+                preselect = function(_)
+                    return not require('blink.cmp').snippet_active({
+                        direction = 1,
+                    })
+                end,
+            },
         },
 
         -- Experimental signature help support
