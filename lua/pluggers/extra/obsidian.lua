@@ -85,15 +85,33 @@ return {
             },
         },
         {
-            'iamcco/markdown-preview.nvim',
-            cmd = {
-                'MarkdownPreviewToggle',
-                'MarkdownPreview',
-                'MarkdownPreviewStop',
+            'brianhuster/live-preview.nvim',
+            dependencies = { 'folke/snacks.nvim' },
+            cmd = 'LivePreview',
+            keys = {
+                {
+                    '<leader>ol',
+                    '',
+                    desc = '+live-preview',
+                },
+                {
+                    '<leader>ols',
+                    'LivePreview start',
+                    desc = 'live-preview start',
+                },
+                {
+                    '<leader>olc',
+                    'LivePreview close',
+                    desc = 'live-preview close',
+                },
+                {
+                    '<leader>olf',
+                    'LivePreview pick',
+                    desc = 'live-preview find',
+                },
             },
-            ft = { 'markdown' },
-            build = function()
-                vim.fn['mkdp#util#install']()
+            config = function()
+                require('livepreview.config').set()
             end,
         },
         { 'yousefhadder/markdown-plus.nvim', opts = {} },
