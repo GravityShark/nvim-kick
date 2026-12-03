@@ -71,16 +71,17 @@ return {
         { 'antonk52/markdowny.nvim', opts = {} },
         { 'marcocofano/excalidraw.nvim', cmd = 'Excalidraw', opts = {} },
         {
-            'techwizrd/render-latex.nvim',
-            opts = {
-                tmux = {
-                    install_cleanup_hooks = true,
-                },
+            'sonv/latex-preview.nvim',
+            dependencies = {
+                { 'folke/snacks.nvim', opts = { image = { enabled = true } } },
             },
-            config = function(_, opts)
-                require('render_latex').setup(opts)
-                vim.opt.concealcursor = 'nc'
-            end,
+            ft = { 'tex', 'latex', 'markdown', 'rmd', 'quarto' },
+            opts = {
+                setup_keymap = true, -- <leader>ih: inspect here
+                hover = { auto_open = false }, -- open previews with the keymap
+                cache = true, -- reuse saved-buffer renders across sessions
+                cache_dir = 'aux', -- <buffer-directory>/aux/latex-preview-cache/
+            },
         },
         {
             'iamcco/markdown-preview.nvim',
