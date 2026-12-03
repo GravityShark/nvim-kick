@@ -9,7 +9,6 @@ return {
             dependencies = { 'mathjiajia/nvim-math-snippets' },
         },
     },
-
     -- use a release tag to download pre-built binaries
     version = '1.*',
 
@@ -23,9 +22,9 @@ return {
                 'select_next',
                 'fallback',
             },
-            ['<CR>'] = { 'accept', 'fallback' },
             ['<C-y>'] = { 'select_and_accept', 'fallback' },
         },
+
         appearance = { nerd_font_variant = 'mono' },
 
         snippets = { preset = 'luasnip' },
